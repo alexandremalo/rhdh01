@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: 'rhdh01'
+  owner: user1
+  title: 'rhdh01'
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    dev.azure.com/project-repo: application-D/rhdh01
+    quay.io/repository-slug: demo-devhub/rhdh01
+    argocd/app-selector: rht-gitops.com/janus-argocd=rhdh01-bootstrap
+    backstage.io/kubernetes-id: rhdh01
+  links:
+    - url: https://devspaces.apps.cluster-lpq8z.sandbox2416.opentlc.com/#https://demo-devhub@dev.azure.com/demo-devhub/application-D/_git/rhdh01
+      title: OpenShift Dev Spaces (VS Code)
+      icon: web
+    - url: vscode://vscode.git/clone?url=git@ssh.dev.azure.com:v3/demo-devhub/application-D/rhdh01
+      title: Local dev (VS Code)
+      icon: web
+    - url: https://demo-devhub@dev.azure.com/demo-devhub/application-D/_git/rhdh01-gitops?path=/
+      title: Gitops Manifests
+      icon: web
+spec:
+  type: website
+  lifecycle: production
+  owner: architects
+  providesApis:
+    - rhdh01
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: 'rhdh01'
+spec:
+  type: openapi
+  lifecycle: production
+  owner: architects
+  definition:
+    $text: ./openapi.yaml
+
